@@ -54,3 +54,7 @@ Set `$mb_mirror_host` in the site file.
 | other search (XML) | musicbrainz.org |
 
 A 404, 5xx, refused connection or 2 s connect timeout from the mirror falls back to musicbrainz.org.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
