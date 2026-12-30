@@ -14,6 +14,7 @@ An nginx configuration that sits between your own tools and the MusicBrainz web 
 | `musicbrainz-site.conf.example` | copy and edit, then `/etc/nginx/conf.d/musicbrainz-site.conf` |
 | `musicbrainz-cache-common.conf` | `/etc/nginx/snippets/` |
 | `musicbrainz-location.conf` | `/etc/nginx/snippets/`, included in your site's server block; provides `/mb/` |
+| `mirror/` | optional, on the mirror machine: release search without Solr |
 
 ## Install
 
@@ -48,7 +49,7 @@ Set `$mb_mirror_host` in the site file.
 | Request | Goes to |
 |---|---|
 | lookup (no `query=`) | mirror port 5000, the MusicBrainz web service |
-| search by `barcode:` or `catno:` | mirror port 5001, a separate search service (not part of this repo) |
+| search by `barcode:` or `catno:` | mirror port 5001, the search service in [`mirror/`](mirror/README.md) |
 | other search with `fmt=json` | mirror port 5001; it should answer 501 for queries it can't serve |
 | other search (XML) | musicbrainz.org |
 

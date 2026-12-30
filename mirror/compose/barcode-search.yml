@@ -1,0 +1,18 @@
+# Local: barcode / catno search from the mirror's database (no Solr); see mirror/README.md.
+services:
+  barcode-search:
+    build: local/barcode-search
+    restart: unless-stopped
+    ports:
+      - "5001:5001"
+    environment:
+      # No match: answer "no releases" (with the mirror's data date) instead of passing to musicbrainz.org.
+      LOCAL_SEARCH_EMPTY_200: "1"
+    depends_on:
+      - db
+      - musicbrainz
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "5"

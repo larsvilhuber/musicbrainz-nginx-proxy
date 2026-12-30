@@ -1,0 +1,14 @@
+# Local: mirror for the web service /ws/2 lookups only (no Solr search, no indexer); sized for a small machine (4 cores, 6 GB).
+# search/indexer only start with "--profile search". Lookups by MBID / discid / barcode-in-DB do not need Solr.
+services:
+  db:
+    command: postgres -c "shared_buffers=1024MB" -c "effective_cache_size=3GB"
+    shm_size: "1GB"
+  musicbrainz:
+    depends_on: !override
+      - db
+      - valkey
+  search:
+    profiles: ["search"]
+  indexer:
+    profiles: ["search"]
