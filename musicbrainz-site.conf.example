@@ -1,0 +1,11 @@
+# Site-specific values for musicbrainz-proxy.conf. Copy, edit, and symlink as /etc/nginx/conf.d/musicbrainz-site.conf.
+
+# Cache location and size. The directory must exist and be owned by nginx's user (www-data).
+proxy_cache_path /var/cache/nginx-mb levels=1:2 keys_zone=mb:20m max_size=2g inactive=90d use_temp_path=off;
+
+# IP address of a local MusicBrainz mirror (web service on port 5000, search service on 5001).
+# Empty: no mirror, every cache miss goes to musicbrainz.org. Use an IP; a host name would need a resolver.
+map "" $mb_mirror_host { default ""; }
+
+# MusicBrainz asks for a meaningful User-Agent with a working contact URL or email.
+map "" $mb_user_agent { default "my-mb-proxy/1.0 (https://example.org/contact)"; }
